@@ -1,27 +1,32 @@
 import { Component, Input, Output, EventEmitter, output} from '@angular/core';
 import { DUMMY_USERS} from '../dummy-users';
+import type { User } from './user.model';
+import { Card } from '../shared/card/card';
 
-const randomIndex = Math.floor(Math.random() * DUMMY_USERS.length);
 @Component({
   selector: 'app-user',
-  styleUrl: './user.css',
+  styleUrls: ['./user.css'],
   templateUrl: './user.html',
+  imports: [Card],
 })
 export class UserComponent{
-  @Input({ required: true }) id!:  string;
-  @Input({ required: true }) avatar!: string;
-  @Input({ required: true }) name!: string;
+  // The user input property represents the user data passed to this component.
+  @Input({ required: true }) user!: User;
 
-  //@Output() selectedUser = new EventEmitter<string>();
-  selectedUser = output<string>();
+  // The selected input property indicates whether this user is currently selected.
+  @Input() selected!: boolean;
 
+  // The selectedUser output property emits the ID of the selected user.
+  @Output() selectedUser = new EventEmitter<string>();
+
+  // Returns the path to the user's avatar image.
   get imagePath(): string {
-    return `assets/users/${this.avatar}`;
+    return `assets/users/${this.user.avatar}`;
   }
 
-
+  // Emits the ID of the selected user when called.
   onSelectUser(){
-    this.selectedUser.emit(this.id);
+    this.selectedUser.emit(this.user.id);
   }
 
 }
